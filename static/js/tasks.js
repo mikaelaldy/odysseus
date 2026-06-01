@@ -2532,6 +2532,14 @@ export function isTasksOpen() { return _open; }
 
 let _notifInterval = null;
 
+function _dispatchPugmodeReaction(reason) {
+  try {
+    window.dispatchEvent(new CustomEvent('odysseus:pugmode:bounce', {
+      detail: { reason: reason || 'task-finished' },
+    }));
+  } catch (_) {}
+}
+
 async function _pollTaskNotifications() {
   try {
     const res = await fetch(`${API_BASE}/api/tasks/notifications`, { credentials: 'same-origin' });
@@ -2553,11 +2561,15 @@ async function _pollTaskNotifications() {
           }
         } catch (_) {}
         if (!fired && uiModule) uiModule.showToast(title + ': ' + n.body.slice(0, 140), { duration: 7000 });
+        _dispatchPugmodeReaction('task-finished');
         continue;
       }
       const msg = `Task ${ok ? 'finished' : 'failed'}: ${n.task_name}`;
       if (!uiModule) continue;
-      if (ok) uiModule.showToast(msg, { duration: 5000 });
+      if (ok) {
+        uiModule.showToast(msg, { duration: 5000 });
+        _dispatchPugmodeReaction('task-finished');
+      }
       else uiModule.showError(msg);
     }
   } catch (e) {

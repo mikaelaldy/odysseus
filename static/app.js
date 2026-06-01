@@ -25,6 +25,7 @@ import calendarModule from './js/calendar.js';
 import notesModule from './js/notes.js';
 import adminModule from './js/admin.js';
 import settingsModule from './js/settings.js';
+import pugmodeModule from './js/pugmode.js';
 // Eagerly bind unified minimize/restore behavior across all tool modals.
 import './js/modalManager.js';
 // Desktop window tiling — drag a modal near an edge/corner to snap.
@@ -50,13 +51,40 @@ window.sessionModule = sessionModule;
 window.uiModule = uiModule;
 window.adminModule = adminModule;
 window.cookbookModule = cookbookModule;
+window.pugmodeModule = pugmodeModule;
+
+function _dispatchPugmodeReaction(reason, detail) {
+  try {
+    window.dispatchEvent(new CustomEvent('odysseus:pugmode:bounce', {
+      detail: { reason, ...(detail || {}) },
+    }));
+  } catch (_) {}
+}
+
+function _getFetchRequestMeta(args) {
+  const input = args[0];
+  const init = args[1] || {};
+  const method = String(init.method || input?.method || 'GET').toUpperCase();
+  let path = '';
+  try {
+    const rawUrl = input?.url || input;
+    path = new URL(String(rawUrl), window.location.origin).pathname;
+  } catch (_) {}
+  return { method, path };
+}
 
 // Redirect to login on 401 from any fetch
 const _origFetch = window.fetch;
 window.fetch = async function(...args) {
+  const meta = _getFetchRequestMeta(args);
   const res = await _origFetch.apply(this, args);
   if (res.status === 401 && !String(args[0]).includes('/api/auth/')) {
     window.location.href = '/login';
+  }
+  if (res.ok && ['POST', 'PUT', 'PATCH'].includes(meta.method)) {
+    if (meta.path === '/api/auth/settings' || meta.path.startsWith('/api/prefs/')) {
+      _dispatchPugmodeReaction('setting-saved', { path: meta.path });
+    }
   }
   return res;
 };
@@ -3401,6 +3429,7 @@ function startOdysseusApp() {
   searchModule.init(API_BASE);
   chatModule.init(API_BASE);
   chatModule.initListeners();
+  pugmodeModule.initPugmode();
   groupModule.init(API_BASE);
   // Initialize compare module
   if (compareModule) {

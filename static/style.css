@@ -34357,3 +34357,110 @@ body.theme-frosted .modal {
   background-color: color-mix(in srgb, var(--accent, var(--red)) 10%, transparent);
   transform: translateX(1px);
 }
+
+/* Pugmode companion */
+.pugmode-widget {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px) + 12px);
+  bottom: max(106px, env(safe-area-inset-bottom, 0px) + 96px);
+  width: 112px;
+  height: 96px;
+  z-index: 280;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.96;
+  transform-origin: 50% 100%;
+  transition: opacity 0.2s ease;
+}
+
+.pugmode-widget.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.pugmode-shadow {
+  position: absolute;
+  left: 24px;
+  right: 16px;
+  bottom: 10px;
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 60%, transparent);
+  filter: blur(7px);
+  opacity: 0.7;
+}
+
+.pugmode-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.pugmode-body-wrap {
+  transform-origin: 50% 72%;
+}
+
+.pugmode-head-wrap {
+  transform-origin: 50% 58%;
+}
+
+.pugmode-tail {
+  transform-origin: 4px 8px;
+  animation: pugmode-tail-wag 2.4s ease-in-out infinite;
+}
+
+.pugmode-widget.is-blinking .pugmode-eyes {
+  transform-origin: 50% 50%;
+  transform: scaleY(0.18) translateY(10px);
+}
+
+.pugmode-widget.is-bouncing .pugmode-body-wrap,
+.pugmode-widget.is-bouncing .pugmode-head-wrap,
+.pugmode-widget.is-bouncing .pugmode-tail {
+  animation-play-state: running;
+}
+
+.pugmode-widget.is-bouncing .pugmode-svg {
+  animation: pugmode-bounce 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pugmode-tail-wag {
+  0%, 100% { transform: rotate(-8deg); }
+  20% { transform: rotate(7deg); }
+  45% { transform: rotate(-4deg); }
+  70% { transform: rotate(8deg); }
+}
+
+@keyframes pugmode-bounce {
+  0% { transform: translateY(0); }
+  32% { transform: translateY(-10px); }
+  68% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .pugmode-widget {
+    width: 90px;
+    height: 78px;
+    right: max(12px, env(safe-area-inset-right, 0px) + 8px);
+    bottom: max(128px, env(safe-area-inset-bottom, 0px) + 120px);
+  }
+
+  .pugmode-shadow {
+    left: 20px;
+    right: 12px;
+    bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pugmode-tail,
+  .pugmode-widget.is-bouncing .pugmode-svg {
+    animation: none !important;
+  }
+
+  .pugmode-widget.is-blinking .pugmode-eyes {
+    transform: none;
+  }
+}

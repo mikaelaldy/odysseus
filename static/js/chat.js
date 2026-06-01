@@ -94,6 +94,14 @@ import createResearchSynapse from './researchSynapse.js';
   // Sources box builder and toggleSources are now in chatRenderer.js
   var _buildSourcesBox = chatRenderer.buildSourcesBox;
 
+  function _dispatchPugmodeReaction(reason) {
+    try {
+      window.dispatchEvent(new CustomEvent('odysseus:pugmode:bounce', {
+        detail: { reason: reason || 'message-sent' },
+      }));
+    } catch (_) {}
+  }
+
   // Browser notifications now in chatStream.js
   var _notifyResearchComplete = chatStream.notifyResearchComplete;
 
@@ -571,6 +579,7 @@ import createResearchSynapse from './researchSynapse.js';
       let _userMsgEl = null;
       if (!skipBubble) {
         _userMsgEl = addMessage('user', userDisplay, null, _pendingAttachInfo ? { attachments: _pendingAttachInfo } : null);
+        _dispatchPugmodeReaction('message-sent');
       }
       messageInput.value = '';
       messageInput.style.height = '';
