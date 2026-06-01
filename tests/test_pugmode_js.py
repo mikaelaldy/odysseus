@@ -44,22 +44,31 @@ def test_pugmode_exports_svg_contract(node_available):
         """
         const mod = await import('./static/js/pugmode.js');
         const svg = mod.buildPugSvg();
+        const party = mod.buildPugSvg('party');
         console.log(JSON.stringify({
           prefKey: mod.default.PUGMODE_PREF_KEY,
+          avatarPrefKey: mod.default.PUGMODE_AVATAR_PREF_KEY,
           eventName: mod.default.PUGMODE_EVENT,
+          presetCount: Object.keys(mod.default.PUGMODE_AVATAR_PRESETS || {}).length,
+          classicLabel: mod.default.PUGMODE_AVATAR_PRESETS?.classic?.label,
           hasSvg: typeof svg === 'string' && svg.trim().startsWith('<svg'),
           hasTailClass: svg.includes('pugmode-tail'),
           hasEyesClass: svg.includes('pugmode-eyes'),
           hasHeadClass: svg.includes('pugmode-head-wrap'),
+          partyHasAccessory: party.includes('pugmode-mask') && party.includes('pugmode-head'),
         }));
         """
     )
     out = _run_node(script)
     assert out == {
         "prefKey": "pugmode_enabled",
+        "avatarPrefKey": "pugmode_avatar",
         "eventName": "odysseus:pugmode:bounce",
+        "presetCount": 4,
+        "classicLabel": "Classic",
         "hasSvg": True,
         "hasTailClass": True,
         "hasEyesClass": True,
         "hasHeadClass": True,
+        "partyHasAccessory": True,
     }

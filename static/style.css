@@ -6068,6 +6068,185 @@ pre { background: var(--code-bg, var(--hl-bg, #282c34)) !important; }
     }
     .theme-adv-clear-btn:hover { opacity: 1; }
 
+    .pugmode-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+    }
+    .pugmode-card-title {
+      min-width: 0;
+    }
+    #pugmode-card .pugmode-card-header h2 {
+      margin: 0 0 6px;
+      padding: 0;
+      border: 0;
+    }
+    .pugmode-card-copy {
+      line-height: 1.4;
+      max-width: 520px;
+    }
+    .pugmode-main-switch {
+      margin-top: 2px;
+    }
+    .pugmode-card-body {
+      display: grid;
+      grid-template-columns: minmax(150px, 186px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .pugmode-preview-column {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pugmode-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 176px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      overflow: hidden;
+      transition: opacity 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
+    }
+    #pugmode-card.is-pugmode-off .pugmode-preview {
+      opacity: 0.58;
+      filter: saturate(0.78);
+      border-color: color-mix(in srgb, var(--border) 68%, transparent);
+    }
+    .pugmode-preview .pugmode-svg,
+    .pugmode-preview .pugmode-avatar-image {
+      width: 156px;
+      height: 136px;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .pugmode-preview-label {
+      font-size: 11px;
+      opacity: 0.65;
+      text-align: center;
+    }
+    .pugmode-controls { min-width: 0; }
+    .pugmode-companion-copy {
+      margin-bottom: 12px;
+    }
+    .pugmode-control-heading {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .pugmode-section-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.6;
+      margin-bottom: 6px;
+    }
+    .pugmode-custom-title {
+      margin-top: 14px;
+    }
+    .pugmode-custom-copy {
+      margin-top: -2px;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .pugmode-presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 8px;
+    }
+    .pugmode-preset-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: stretch;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+    .pugmode-preset-thumb {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 74px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .pugmode-preset-thumb .pugmode-svg,
+    .pugmode-preset-thumb .pugmode-avatar-image {
+      width: 88px;
+      height: 66px;
+      max-width: calc(100% - 10px);
+      max-height: calc(100% - 8px);
+    }
+    .pugmode-preset-btn:hover .pugmode-preset-thumb {
+      border-color: color-mix(in srgb, var(--red) 55%, var(--border));
+      transform: translateY(-1px);
+    }
+    .pugmode-preset-btn.active .pugmode-preset-thumb {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--red) 35%, transparent);
+    }
+    .pugmode-preset-btn.active .pugmode-preset-thumb::after {
+      content: '';
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 2px var(--bg);
+    }
+    .pugmode-preset-name {
+      font-size: 10px;
+      line-height: 1.2;
+      opacity: 0.75;
+    }
+    .pugmode-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .pugmode-upload-input { display: none; }
+    .pugmode-status {
+      min-height: 1.2em;
+      margin-top: 8px;
+      font-size: 11px;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .pugmode-status.visible {
+      opacity: 0.9;
+    }
+    @media (max-width: 620px) {
+      .pugmode-card-header {
+        gap: 10px;
+      }
+      .pugmode-card-body {
+        grid-template-columns: 1fr;
+      }
+      .pugmode-preview {
+        min-height: 148px;
+      }
+    }
+
 
     /* Mobile: bottom sheet modals — slide up from bottom */
     @media (max-width: 768px) {
@@ -34390,11 +34569,40 @@ body.theme-frosted .modal {
   opacity: 0.7;
 }
 
+.pugmode-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: 50% 100%;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.pugmode-widget:hover .pugmode-stage,
+.pugmode-widget.is-hovered .pugmode-stage {
+  transform: translateY(-3px) scale(1.04);
+  filter: saturate(1.04);
+}
+
+.pugmode-widget:hover .pugmode-shadow,
+.pugmode-widget.is-hovered .pugmode-shadow {
+  opacity: 0.84;
+}
+
 .pugmode-svg {
   width: 100%;
   height: 100%;
   display: block;
   overflow: visible;
+}
+
+.pugmode-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  image-rendering: auto;
 }
 
 .pugmode-body-wrap {
@@ -34408,6 +34616,11 @@ body.theme-frosted .modal {
 .pugmode-tail {
   transform-origin: 4px 8px;
   animation: pugmode-tail-wag 2.4s ease-in-out infinite;
+}
+
+.pugmode-widget:hover .pugmode-tail,
+.pugmode-widget.is-hovered .pugmode-tail {
+  animation-duration: 1.7s;
 }
 
 .pugmode-widget.is-blinking .pugmode-eyes {

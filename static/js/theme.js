@@ -953,6 +953,11 @@ export function initThemeUI() {
   // each input edits.
   initThemeZoneHighlight();
 
+  // Rewire the Pugmode theme card whenever the theme modal is rebuilt.
+  if (window.pugmodeModule && typeof window.pugmodeModule.initPugmodeThemeCard === 'function') {
+    void window.pugmodeModule.initPugmodeThemeCard();
+  }
+
   // Advanced color picker live updates
   function readCurrentColors() {
     const pickerIds2 = { bg: 'clr-bg', fg: 'clr-fg', panel: 'clr-panel', border: 'clr-border', red: 'clr-red' };

@@ -1533,7 +1533,6 @@ async function initAgentSettings() {
 function initAppearance() {
   syncAppearanceCheckboxes();
   syncPrivacyCheckboxes();
-  syncPugmodeControls();
 
   modalEl.querySelectorAll('[data-ui-key]').forEach(function(chk) {
     chk.addEventListener('change', async function() {
@@ -1596,40 +1595,6 @@ function initAppearance() {
     });
   }
 
-  const pugToggle = el('set-pugmode-toggle');
-  const pugMsg = el('set-pugmode-msg');
-  if (pugToggle && pugToggle.dataset.bound !== '1') {
-    pugToggle.dataset.bound = '1';
-    pugToggle.addEventListener('change', async function() {
-      const next = !!pugToggle.checked;
-      const prev = !next;
-      const setMsg = (text, color) => {
-        if (!pugMsg) return;
-        pugMsg.textContent = text || '';
-        pugMsg.style.color = color || '';
-      };
-      try {
-        if (window.pugmodeModule && typeof window.pugmodeModule.setEnabled === 'function') {
-          window.pugmodeModule.setEnabled(next);
-        }
-        const res = await fetch('/api/prefs/pugmode_enabled', {
-          method: 'PUT',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ value: next }),
-        });
-        if (!res.ok) throw new Error('save failed');
-        setMsg(next ? 'Enabled' : 'Disabled', 'var(--fg)');
-        setTimeout(() => setMsg(''), 1600);
-      } catch (e) {
-        pugToggle.checked = prev;
-        if (window.pugmodeModule && typeof window.pugmodeModule.setEnabled === 'function') {
-          window.pugmodeModule.setEnabled(prev);
-        }
-        setMsg('Failed to save', 'var(--red)');
-      }
-    });
-  }
 }
 
 function syncAppearanceCheckboxes() {
@@ -4320,7 +4285,6 @@ function syncAdminVisibility() {
 export function open(tab) {
   if (!initialized) initAll();
   syncAppearanceCheckboxes();
-  syncPugmodeControls();
   resetWindowPlacement();
   modalEl.classList.remove('hidden');
   syncAdminVisibility();
